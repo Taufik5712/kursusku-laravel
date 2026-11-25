@@ -3,7 +3,7 @@
 @section('title', 'Beranda - KursusKu')
 
 @section('content')
-<section class="hero-glass mb-5">
+<section class="hero-glass mb-4">
     <div class="row align-items-center g-4">
         <div class="col-lg-7">
             <span class="badge-accent mb-3">Kursus teknologi untuk mahasiswa</span>
@@ -11,10 +11,47 @@
             <p class="lead text-secondary">
                 Pilih kursus, cek ketersediaan kursi secara langsung, lalu isi formulir pendaftaran.
             </p>
-            <a href="{{ route('enrollments.create') }}" class="btn btn-accent">Daftar Kursus</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('enrollments.create') }}" class="btn btn-accent">Daftar Kursus</a>
+                <a href="{{ route('courses.index') }}" class="btn btn-outline-light">Jelajahi Katalog</a>
+            </div>
         </div>
         <div class="col-lg-5 text-center">
             <img src="{{ asset('images/persona/hero-character.jpg') }}" alt="Karakter {{ $siteName }}" class="img-fluid hero-character">
+        </div>
+    </div>
+</section>
+
+{{-- Milestone 13: Dashboard Count (Total Course, Open Course, Participant, Enrollment) --}}
+<section class="mb-5" aria-label="Ringkasan Data Sistem">
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <a href="{{ route('courses.index') }}" class="stat-card d-block">
+                <span class="stat-label">Total Course</span>
+                <div class="stat-value">{{ $stats['total_courses'] }}</div>
+                <span class="stat-hint">Semua status katalog</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a href="{{ route('courses.index', ['status' => 'open']) }}" class="stat-card d-block">
+                <span class="stat-label">Open Course</span>
+                <div class="stat-value">{{ $stats['open_courses'] }}</div>
+                <span class="stat-hint">Siap menerima pendaftar</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a href="{{ route('enrollments.create') }}" class="stat-card d-block">
+                <span class="stat-label">Total Participant</span>
+                <div class="stat-value">{{ $stats['total_participants'] }}</div>
+                <span class="stat-hint">Peserta terdaftar</span>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a href="{{ route('enrollments.index') }}" class="stat-card d-block">
+                <span class="stat-label">Total Enrollment</span>
+                <div class="stat-value">{{ $stats['total_enrollments'] }}</div>
+                <span class="stat-hint">Transaksi pendaftaran</span>
+            </a>
         </div>
     </div>
 </section>

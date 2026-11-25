@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -24,11 +23,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        if (Course::count() === 0) {
-            $this->call(CourseSeeder::class);
-        }
-
         $this->call([
+            CourseSeeder::class,
             ParticipantSeeder::class,
             EnrollmentSeeder::class,
         ]);

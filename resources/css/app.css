@@ -431,3 +431,82 @@ button, .btn, input[type="submit"], select, .navbar-toggler, .nav-link {
     transform: skewX(-10deg) rotate(-2deg);
     box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
 }
+
+
+/* ==========================================================================
+   Pertemuan 13 — Dashboard Count Cards & Pagination (tema Persona 5)
+   ========================================================================== */
+
+.stat-card {
+    background: var(--bg-card);
+    border: 3px solid var(--p5-black);
+    border-left: 8px solid var(--p5-red);
+    padding: 1.15rem 1.25rem;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+    transition: var(--transition);
+    color: var(--text-main);
+}
+
+.stat-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--p5-red);
+    transform: translateY(-3px);
+    color: var(--p5-white);
+    box-shadow: 7px 7px 0 var(--p5-red-deep);
+}
+
+.stat-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--p5-white);
+    margin: 0.25rem 0;
+}
+
+.stat-hint {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+/* Bootstrap 5 Pagination overrides */
+.pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+
+.pagination .page-link {
+    background: var(--p5-black);
+    border: 2px solid var(--border-color);
+    color: var(--p5-white);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    border-radius: 0 !important;
+    padding: 0.4rem 0.75rem;
+}
+
+.pagination .page-link:hover {
+    background: var(--p5-red);
+    border-color: var(--p5-red);
+    color: var(--p5-white);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--p5-red);
+    border-color: var(--p5-white);
+    color: var(--p5-white);
+}
+
+.pagination .page-item.disabled .page-link {
+    background: rgba(20, 20, 22, 0.7);
+    border-color: rgba(246, 244, 239, 0.08);
+    color: var(--text-dim);
+}

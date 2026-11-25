@@ -43,3 +43,83 @@ $(document).on('change', '#course_id', function () {
         }
     });
 });
+
+/**
+ * Pertemuan 13 — Progressive Enhancement: Live Search jQuery Ajax
+ * dengan Debounce 300 ms, Filter Status, dan Ajax Pagination.
+ * Form GET tetap berfungsi penuh saat JavaScript dimatikan.
+ */
+let searchTimer;
+
+function loadCourses(url = null) {
+    const $form = $('#course-filter-form');
+    if (!$form.length) {
+        return;
+    }
+
+    const baseUrl = url || $form.attr('action') || '/courses';
+    const q = ($('#live-search').val() || '').trim();
+    const status = ($('#status-filter').val() || '').trim();
+    const $feedback = $('#search-feedback');
+
+    const targetUrl = new URL(baseUrl, window.location.origin);
+
+    if (q !== '') {
+        targetUrl.searchParams.set('q', q);
+    } else {
+        targetUrl.searchParams.delete('q');
+    }
+
+    if (status !== '') {
+        targetUrl.searchParams.set('status', status);
+    } else {
+        targetUrl.searchParams.delete('status');
+    }
+
+    const ajaxUrl = new URL(targetUrl.toString());
+    ajaxUrl.searchParams.set('partial', '1');
+
+    $feedback
+        .removeClass('d-none text-danger')
+        .addClass('text-secondary')
+        .text('Memuat daftar kursus...');
+
+    $.get(ajaxUrl.toString())
+        .done(function (html) {
+            $('#course-results').replaceWith(html);
+            $feedback.addClass('d-none').text('');
+
+            // Sinkronkan URL browser tanpa parameter partial=1 agar tetap bersih & dapat di-bookmark
+            const cleanRelativeUrl = targetUrl.pathname + (targetUrl.search ? targetUrl.search : '');
+            window.history.replaceState({}, '', cleanRelativeUrl);
+        })
+        .fail(function () {
+            $feedback
+                .removeClass('d-none text-secondary')
+                .addClass('text-danger')
+                .text('Gagal memuat hasil kursus. Silakan coba lagi atau klik tombol Cari.');
+        });
+}
+
+// Debounce 300 ms saat mengetik di input live-search
+$(document).on('input', '#live-search', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+        loadCourses();
+    }, 300);
+});
+
+// Langsung muat ulang hasil saat dropdown status berubah
+$(document).on('change', '#status-filter', function () {
+    clearTimeout(searchTimer);
+    loadCourses();
+});
+
+// Intercept klik link pagination di dalam #course-results saat Ajax aktif
+$(document).on('click', '#course-results .pagination a', function (e) {
+    e.preventDefault();
+    const url = $(this).attr('href');
+    if (url) {
+        loadCourses(url);
+    }
+});

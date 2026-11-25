@@ -6,7 +6,7 @@
 <div class="row align-items-center mb-3 g-3">
     <div class="col-md-8">
         <h1 class="h3 mb-1 fw-bold">Daftar Kursus</h1>
-        <p class="text-secondary mb-0">Data diambil dari MySQL melalui Eloquent.</p>
+        <p class="text-secondary mb-0">Data diambil dari MySQL melalui Eloquent (10 data per halaman).</p>
         <a href="{{ route('courses.create') }}" class="btn btn-accent mt-3">+ Tambah Kursus</a>
     </div>
     <div class="col-md-4">
@@ -17,73 +17,37 @@
     </div>
 </div>
 
-{{-- Flash sukses sudah ditampilkan oleh layouts/app. Jangan diduplikasi di sini. --}}
+{{-- Pertemuan 13: Form GET Search & Filter Status (tetap bekerja tanpa JavaScript) --}}
+<div class="form-glass p-3 p-md-4 mb-3">
+    <form id="course-filter-form" method="GET" action="{{ route('courses.index') }}" class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label for="live-search" class="form-label mb-1">Cari Kursus</label>
+            <input id="live-search"
+                   type="search"
+                   name="q"
+                   value="{{ $search }}"
+                   class="form-control"
+                   placeholder="Cari kode atau nama kursus...">
+        </div>
+        <div class="col-md-3">
+            <label for="status-filter" class="form-label mb-1">Status</label>
+            <select id="status-filter" name="status" class="form-select">
+                <option value="">Semua status</option>
+                <option value="open" @selected($status === 'open')>Open</option>
+                <option value="closed" @selected($status === 'closed')>Closed</option>
+                <option value="draft" @selected($status === 'draft')>Draft</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-accent flex-grow-1">Cari</button>
+            <a href="{{ route('courses.index') }}" class="btn btn-outline-light">Reset</a>
+        </div>
+    </form>
 
-<div class="form-glass p-0">
-    <div class="table-responsive">
-        <table class="table table-dark table-striped mb-0 align-middle">
-            <thead>
-                <tr>
-                    <th>Kode</th>
-                    <th>Nama</th>
-                    <th>Biaya</th>
-                    <th>Kuota</th>
-                    <th>Mulai</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($courses as $course)
-                    <tr>
-                        <td><span class="course-code">{{ $course->code }}</span></td>
-                        <td>{{ $course->name }}</td>
-                        <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
-                        <td>{{ $course->quota }}</td>
-                        <td>{{ $course->start_date->format('d/m/Y') }}</td>
-                        <td>
-                            @php
-                                $statusClass = match($course->status) {
-                                    'open' => 'ok',
-                                    'draft' => 'low',
-                                    default => 'full',
-                                };
-                            @endphp
-                            <span class="seat-pill {{ $statusClass }}">{{ ucfirst($course->status) }}</span>
-                        </td>
-                        <td>
-                            <div class="d-flex gap-1 flex-wrap">
-                                <a href="{{ route('courses.show', $course) }}"
-                                   class="btn btn-sm btn-outline-info">
-                                    Detail
-                                </a>
-
-                                <a href="{{ route('courses.edit', $course) }}"
-                                   class="btn btn-sm btn-outline-warning">
-                                    Edit
-                                </a>
-
-                                <form method="POST"
-                                      action="{{ route('courses.destroy', $course) }}"
-                                      onsubmit="return confirm('Hapus kursus ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                        Hapus
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" class="text-center py-4 text-secondary">
-                            Belum ada data kursus.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    {{-- Feedback loading/error untuk progressive enhancement Ajax --}}
+    <div id="search-feedback" class="small mt-2 d-none" aria-live="polite"></div>
 </div>
+
+{{-- Partial hasil tabel + pagination (diganti secara dinamis saat Ajax aktif) --}}
+@include('courses._results')
 @endsection
