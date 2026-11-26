@@ -510,3 +510,142 @@ button, .btn, input[type="submit"], select, .navbar-toggler, .nav-link {
     border-color: rgba(246, 244, 239, 0.08);
     color: var(--text-dim);
 }
+
+
+/* ==========================================================================
+   UAS Project Akhir — Login, Register, Lupa Password, Profil Saya
+   (memakai variabel tema Persona 5 yang sama; tidak mengubah gaya lama)
+   ========================================================================== */
+
+.auth-wrap {
+    min-height: 60vh;
+}
+
+.auth-card .form-text,
+.auth-hint {
+    color: var(--text-dim);
+}
+
+.auth-card .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+/* tautan aksen: merah terang supaya terbaca di kartu gelap */
+.link-accent {
+    color: #ff5a66;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.link-accent:hover {
+    color: var(--p5-white);
+}
+
+.auth-links {
+    color: var(--text-muted);
+}
+
+/* pesan error di kartu gelap */
+.auth-card .invalid-feedback {
+    color: #ff7a85;
+    font-weight: 600;
+}
+
+.auth-card .form-control.is-invalid {
+    border-color: var(--p5-red);
+    background-image: none;
+}
+
+/* tombol Lihat / Sembunyikan password */
+.auth-card .input-group .form-control {
+    transform: none;
+}
+
+.btn-toggle-password {
+    background: var(--p5-black);
+    color: var(--p5-white);
+    border: 3px solid var(--p5-black);
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    min-width: 7.2rem;
+}
+
+.btn-toggle-password:hover,
+.btn-toggle-password:focus-visible {
+    background: var(--p5-red);
+    border-color: var(--p5-black);
+    color: var(--p5-white);
+}
+
+/* checkbox "Ingat saya" */
+.auth-card .form-check-input {
+    border: 2px solid var(--p5-white);
+    background-color: transparent;
+    border-radius: 0;
+}
+
+.auth-card .form-check-input:checked {
+    background-color: var(--p5-red);
+    border-color: var(--p5-red);
+}
+
+.auth-card .form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(230, 0, 18, 0.35);
+}
+
+.auth-card .form-check-label {
+    color: var(--text-muted);
+}
+
+/* textarea mengikuti gaya input */
+.form-glass textarea.form-control {
+    transform: none;
+}
+
+/* alert info (status "link reset dikirim") */
+.alert-info {
+    background: var(--p5-white);
+    color: var(--p5-ink);
+    border: 3px solid var(--p5-black);
+    border-left: 10px solid var(--p5-red);
+    border-radius: 0;
+}
+
+/* tombol Keluar di navbar (button yang tampil seperti nav-link) */
+.app-navbar .nav-logout {
+    background: transparent;
+    border: 0;
+}
+
+.app-navbar .nav-logout:hover {
+    color: var(--p5-white);
+    background: var(--p5-red);
+}
+
+/* daftar Informasi akun di Profil Saya */
+.info-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.info-list dt {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.info-list dd {
+    margin: 0;
+    text-align: right;
+    color: var(--p5-white);
+}

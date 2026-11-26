@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ProfileController;
 use App\Models\Course;
 
 /*
@@ -60,3 +63,37 @@ Route::get('/courses/{course}/availability', function (Course $course) {
         'status'    => $course->status,
     ]);
 })->name('courses.availability');
+
+/*
+|--------------------------------------------------------------------------
+| UAS Project Akhir — Autentikasi (login, register, lupa password, profil)
+|--------------------------------------------------------------------------
+| - Halaman Beranda, Daftar Kursus, Pendaftaran, dan Laporan TETAP publik,
+|   jadi semua navigasi tetap bisa diakses (syarat soal).
+| - Hanya halaman Profil Saya yang wajib login (middleware 'auth').
+| - Logout memakai POST + @csrf (bukan link GET) demi keamanan.
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:6,1') // maks. 6 percobaan per menit
+        ->name('login.store');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
+    Route::get('/forgot-password', [PasswordResetController::class, 'showForgot'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});

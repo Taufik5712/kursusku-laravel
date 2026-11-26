@@ -12,8 +12,14 @@
 
     <main class="container py-4">
         @if (session('success'))
-            <div class="alert alert-success">
+            <div class="alert alert-success" role="status">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('status'))
+            <div class="alert alert-info" role="status">
+                {{ session('status') }}
             </div>
         @endif
 

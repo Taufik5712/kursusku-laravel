@@ -123,3 +123,22 @@ $(document).on('click', '#course-results .pagination a', function (e) {
         loadCourses(url);
     }
 });
+
+/**
+ * UAS Project Akhir — fitur hiding password.
+ * Tombol dengan atribut data-toggle-password="#idInput" akan mengganti
+ * type input antara "password" (tersembunyi) dan "text" (terlihat).
+ */
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-toggle-password]');
+    if (!button) return;
+
+    const input = document.querySelector(button.dataset.togglePassword);
+    if (!input) return;
+
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.textContent = show ? 'Sembunyikan' : 'Lihat';
+    button.setAttribute('aria-pressed', show ? 'true' : 'false');
+    button.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Lihat password');
+});
