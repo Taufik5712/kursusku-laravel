@@ -25,23 +25,21 @@
         <table class="table table-dark table-striped mb-0 align-middle">
             <thead>
                 <tr>
-                    <th>Kode</th>
-                    <th>Nama</th>
+                    <th>Course</th>
+                    <th>Status</th>
                     <th>Biaya</th>
                     <th>Kuota</th>
-                    <th>Mulai</th>
-                    <th>Status</th>
+                    <th>Tanggal Mulai</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($courses as $course)
                     <tr>
-                        <td><span class="course-code">{{ $course->code }}</span></td>
-                        <td>{{ $course->name }}</td>
-                        <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
-                        <td>{{ $course->quota }}</td>
-                        <td>{{ $course->start_date->format('d/m/Y') }}</td>
+                        <td>
+                            <div class="fw-bold">{{ $course->name }}</div>
+                            <span class="course-code">{{ $course->code }}</span>
+                        </td>
                         <td>
                             @php
                                 $statusClass = match($course->status) {
@@ -50,8 +48,11 @@
                                     default => 'full',
                                 };
                             @endphp
-                            <span class="seat-pill {{ $statusClass }}">{{ ucfirst($course->status) }}</span>
+                            <span class="seat-pill mt-0 {{ $statusClass }}">{{ ucfirst($course->status) }}</span>
                         </td>
+                        <td>Rp {{ number_format($course->fee, 0, ',', '.') }}</td>
+                        <td>{{ $course->quota }}</td>
+                        <td>{{ $course->start_date->format('d/m/Y') }}</td>
                         <td>
                             <div class="d-flex gap-1 flex-wrap">
                                 <a href="{{ route('courses.show', $course) }}"
@@ -59,26 +60,39 @@
                                     Detail
                                 </a>
 
-                                <a href="{{ route('courses.edit', $course) }}"
-                                   class="btn btn-sm btn-outline-warning">
-                                    Edit
-                                </a>
+                                @auth
+                                    @if (auth()->user()->isStaff())
+                                        <a href="{{ route('courses.edit', $course) }}"
+                                           class="btn btn-sm btn-outline-warning">
+                                            Edit
+                                        </a>
+                                    @endif
 
-                                <form method="POST"
-                                      action="{{ route('courses.destroy', $course) }}"
-                                      onsubmit="return confirm('Hapus kursus ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                        Hapus
-                                    </button>
-                                </form>
+                                    @if (auth()->user()->isAdmin())
+                                        <form method="POST"
+                                              action="{{ route('courses.destroy', $course) }}"
+                                              onsubmit="return confirm('Hapus kursus {{ $course->name }}?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    @endif
+                                @else
+                                    @if ($course->status === 'open')
+                                        <a href="{{ route('public.register.create', ['course_id' => $course->id]) }}"
+                                           class="btn btn-sm btn-outline-light">
+                                            Daftar
+                                        </a>
+                                    @endif
+                                @endauth
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center py-4 text-secondary">
+                        <td colspan="6" class="text-center py-4 text-secondary">
                             Tidak ada kursus yang sesuai pencarian/filter.
                         </td>
                     </tr>

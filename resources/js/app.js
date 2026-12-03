@@ -142,3 +142,26 @@ document.addEventListener('click', (event) => {
     button.setAttribute('aria-pressed', show ? 'true' : 'false');
     button.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Lihat password');
 });
+
+
+/**
+ * UAS Project Akhir 15 — Pratinjau foto participant sebelum upload
+ */
+document.addEventListener('change', (event) => {
+    const input = event.target.closest('input[type="file"][data-photo-preview]');
+    if (!input || !input.files || !input.files[0]) return;
+
+    const preview = document.querySelector(input.dataset.photoPreview);
+    if (!preview) return;
+
+    const file = input.files[0];
+    if (!file.type.startsWith('image/')) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        if (e.target && e.target.result) {
+            preview.src = e.target.result;
+        }
+    };
+    reader.readAsDataURL(file);
+});

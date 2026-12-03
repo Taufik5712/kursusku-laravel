@@ -1,26 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Enrollment - KursusKu')
+@section('title', 'Tambah Enrollment (Staff) - KursusKu')
 
 @section('content')
 <div class="row justify-content-center g-4">
     <div class="col-lg-3 d-none d-lg-block">
         <div class="persona-art-frame">
-            <span class="persona-tag">Contact</span>
+            <span class="persona-tag">Staff</span>
             <img src="{{ asset('images/persona/contact-character.jpg') }}" alt="Karakter pendaftaran">
         </div>
     </div>
     <div class="col-lg-8">
         <div class="form-glass p-4 p-md-5">
-            <h1 class="h3 mb-2 fw-bold">Tambah Enrollment</h1>
+            <span class="badge-accent mb-2">Staff Enrollment</span>
+            <h1 class="h3 mb-2 mt-2 fw-bold">Tambah Enrollment</h1>
             <p class="text-secondary mb-4">
-                Pilih participant dan kursus yang akan didaftarkan. Satu participant hanya
-                boleh terdaftar sekali pada kursus yang sama.
+                Pilih participant dan kursus berstatus open yang akan didaftarkan. Satu participant hanya boleh terdaftar sekali pada kursus yang sama.
             </p>
-
-            @if (session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
 
             <form method="POST" action="{{ route('enrollments.store') }}">
                 @csrf
@@ -40,13 +36,6 @@
                     @error('participant_id')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
-                    @if ($participants->isEmpty())
-                        <div class="form-text text-warning">
-                            Belum ada data participant. Tambahkan dulu lewat
-                            <code>php artisan tinker</code> atau
-                            <code>php artisan db:seed --class=ParticipantSeeder</code>.
-                        </div>
-                    @endif
                 </div>
 
                 <div class="mb-3">
@@ -63,19 +52,16 @@
                     @error('course_id')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
-                    @if ($courses->isEmpty())
-                        <div class="form-text text-warning">
-                            Belum ada kursus berstatus "open". Ubah status kursus lewat halaman
-                            <a href="{{ route('courses.index') }}">Daftar Kursus</a>.
-                        </div>
-                    @endif
                 </div>
 
                 <div id="availability" class="alert alert-secondary">
                     Pilih kursus untuk melihat sisa kursi.
                 </div>
 
-                <button class="btn btn-accent" type="submit">Simpan Enrollment</button>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-accent" type="submit">Simpan Enrollment</button>
+                    <a href="{{ route('enrollments.index') }}" class="btn btn-outline-light">Batal</a>
+                </div>
             </form>
         </div>
     </div>

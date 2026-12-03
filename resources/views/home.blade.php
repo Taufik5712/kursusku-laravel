@@ -9,10 +9,10 @@
             <span class="badge-accent mb-3">Kursus teknologi untuk mahasiswa</span>
             <h1 class="display-5 fw-bold mt-3">Belajar lebih terarah bersama {{ $siteName }}</h1>
             <p class="lead text-secondary">
-                Pilih kursus, cek ketersediaan kursi secara langsung, lalu isi formulir pendaftaran.
+                Pilih kursus berstatus open, cek ketersediaan kursi secara langsung, lalu isi formulir pendaftaran mandiri tanpa perlu login.
             </p>
             <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('enrollments.create') }}" class="btn btn-accent">Daftar Kursus</a>
+                <a href="{{ route('public.register.create') }}" class="btn btn-accent">Daftar Kursus (Visitor)</a>
                 <a href="{{ route('courses.index') }}" class="btn btn-outline-light">Jelajahi Katalog</a>
             </div>
         </div>
@@ -22,7 +22,7 @@
     </div>
 </section>
 
-{{-- Milestone 13: Dashboard Count (Total Course, Open Course, Participant, Enrollment) --}}
+{{-- Dashboard Count (Total Course, Open Course, Participant, Enrollment) --}}
 <section class="mb-5" aria-label="Ringkasan Data Sistem">
     <div class="row g-3">
         <div class="col-6 col-lg-3">
@@ -40,7 +40,7 @@
             </a>
         </div>
         <div class="col-6 col-lg-3">
-            <a href="{{ route('enrollments.create') }}" class="stat-card d-block">
+            <a href="{{ auth()->check() && auth()->user()->isStaff() ? route('participants.index') : route('public.register.create') }}" class="stat-card d-block">
                 <span class="stat-label">Total Participant</span>
                 <div class="stat-value">{{ $stats['total_participants'] }}</div>
                 <span class="stat-hint">Peserta terdaftar</span>

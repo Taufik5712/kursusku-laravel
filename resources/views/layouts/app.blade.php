@@ -23,6 +23,12 @@
             </div>
         @endif
 
+        @if ($errors->has('staff'))
+            <div class="alert alert-danger" role="alert">
+                {{ $errors->first('staff') }}
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

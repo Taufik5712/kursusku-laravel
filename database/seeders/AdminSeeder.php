@@ -8,9 +8,12 @@ use Illuminate\Database\Seeder;
 class AdminSeeder extends Seeder
 {
     /**
-     * Akun admin demo UAS. Aman dijalankan berulang (tidak membuat duplikat):
+     * Akun demo Staff (Admin & Operator) untuk UAS Project Akhir 15.
+     * Aman dijalankan berulang (tidak membuat duplikat):
      *   php artisan db:seed --class=AdminSeeder
-     * Login: admin / admin@kursusku.test  |  Password: Admin12345
+     *
+     * Admin    : admin / admin@kursusku.test       | Password: Admin12345
+     * Operator : operator / operator@kursusku.test | Password: Operator12345
      */
     public function run(): void
     {
@@ -18,10 +21,21 @@ class AdminSeeder extends Seeder
         $admin->forceFill([
             'name'        => 'Administrator KursusKu',
             'username'    => 'admin',
-            'password'    => 'Admin12345', // di-hash otomatis oleh cast 'hashed'
+            'password'    => 'Admin12345',
             'position'    => 'Administrator Sistem',
             'institution' => 'KursusKu',
             'role'        => 'admin',
+            'status'      => 'aktif',
+        ])->save();
+
+        $operator = User::firstOrNew(['email' => 'operator@kursusku.test']);
+        $operator->forceFill([
+            'name'        => 'Operator KursusKu',
+            'username'    => 'operator',
+            'password'    => 'Operator12345',
+            'position'    => 'Staff Operator Akademik',
+            'institution' => 'KursusKu',
+            'role'        => 'operator',
             'status'      => 'aktif',
         ])->save();
     }

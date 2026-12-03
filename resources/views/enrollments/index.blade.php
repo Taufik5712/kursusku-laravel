@@ -7,22 +7,24 @@
     <div>
         <h1 class="h3 mb-1 fw-bold">Laporan Enrollment</h1>
         <p class="text-secondary mb-0">
-            Data gabungan participant, course, tanggal mulai, dan status pendaftaran
-            (dibaca lintas tabel lewat relasi Eloquent).
+            Data gabungan participant, course, tanggal mulai, dan status pendaftaran.
         </p>
     </div>
-    <a href="{{ route('enrollments.create') }}" class="btn btn-accent">+ Tambah Enrollment</a>
+    @auth
+        @if (auth()->user()->isStaff())
+            <a href="{{ route('enrollments.create') }}" class="btn btn-accent">+ Tambah Enrollment</a>
+        @endif
+    @else
+        <a href="{{ route('public.register.create') }}" class="btn btn-accent">Form Pendaftaran Visitor</a>
+    @endauth
 </div>
-
-@if (session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
 
 <div class="form-glass p-0">
     <div class="table-responsive">
         <table class="table table-dark mb-0 align-middle">
             <thead>
                 <tr>
+                    <th>Foto</th>
                     <th>Participant</th>
                     <th>Email</th>
                     <th>Course</th>
@@ -33,17 +35,21 @@
             <tbody>
                 @forelse ($enrollments as $enrollment)
                     <tr>
-                        <td>{{ $enrollment->participant->name }}</td>
+                        <td>
+                            <img src="{{ $enrollment->participant->photo_url }}"
+                                 alt="Foto {{ $enrollment->participant->name }}"
+                                 class="participant-avatar-sm">
+                        </td>
+                        <td class="fw-bold">{{ $enrollment->participant->name }}</td>
                         <td>{{ $enrollment->participant->email }}</td>
                         <td>{{ $enrollment->course->code }} - {{ $enrollment->course->name }}</td>
                         <td>{{ $enrollment->course->start_date?->format('d-m-Y') }}</td>
-                        <td><span class="seat-pill ok">{{ ucfirst($enrollment->status) }}</span></td>
+                        <td><span class="seat-pill mt-0 ok">{{ ucfirst($enrollment->status) }}</span></td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-secondary py-4">
-                            Belum ada enrollment. Mulai dari
-                            <a href="{{ route('enrollments.create') }}">halaman tambah enrollment</a>.
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            Belum ada enrollment.
                         </td>
                     </tr>
                 @endforelse

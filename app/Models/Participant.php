@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Participant extends Model
 {
@@ -12,22 +13,31 @@ class Participant extends Model
         'name',
         'email',
         'phone',
+        'photo_path',
     ];
 
     /**
-     * Relasi utama 1:M — dipakai saat butuh baris enrollment lengkap
-     * (termasuk status), bukan hanya daftar course.
+     * URL foto participant; otomatis fallback ke default avatar jika belum ada foto.
      */
+    public function getPhotoUrlAttribute(): string
+    {
+        if ($this->photo_path && Storage::disk('public')->exists($this->photo_path)) {
+            return asset('storage/' . ltrim($this->photo_path, '/'));
+        }
+
+        return asset('images/default-avatar.svg');
+    }
+
+    public function hasCustomPhoto(): bool
+    {
+        return (bool) ($this->photo_path && Storage::disk('public')->exists($this->photo_path));
+    }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }
 
-    /**
-     * Relasi convenience M:N lewat tabel enrollments — jalan pintas untuk
-     * membaca "course apa saja yang diikuti participant ini" tanpa harus
-     * menulis ->enrollments->pluck('course') setiap saat.
-     */
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'enrollments')

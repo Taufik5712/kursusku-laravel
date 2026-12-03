@@ -8,6 +8,66 @@
     <p class="text-secondary mb-0">Perbarui identitas, kontak, email login, dan password Anda.</p>
 </div>
 
+@if ($user->isStaff())
+    <div class="form-glass p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <span class="text-uppercase small fw-bold text-danger">Role Based Access Control</span>
+                <h2 class="h4 fw-bold mb-0 mt-1">
+                    {{ $user->isAdmin() ? 'Hak akses Admin' : 'Hak akses Operator' }}
+                </h2>
+            </div>
+            @if ($user->isAdmin())
+                <a href="{{ route('staff.index') }}" class="btn btn-outline-light">Kelola Akun Staff</a>
+            @endif
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-dark mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Fitur</th>
+                        <th>Admin</th>
+                        <th>Operator</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lihat dashboard &amp; data operasional</td>
+                        <td><strong>Ya</strong></td>
+                        <td><strong>Ya</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tambah / edit Course &amp; Participant</td>
+                        <td><strong>Ya</strong></td>
+                        <td><strong>Ya</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tambah Enrollment</td>
+                        <td><strong>Ya</strong></td>
+                        <td><strong>Ya</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Delete Course &amp; Participant</td>
+                        <td><strong>Ya</strong></td>
+                        <td class="text-secondary">Tidak</td>
+                    </tr>
+                    <tr>
+                        <td>Kelola akun Admin / Operator</td>
+                        <td><strong>Ya</strong></td>
+                        <td class="text-secondary">Tidak</td>
+                    </tr>
+                    <tr>
+                        <td>Edit profil &amp; password sendiri</td>
+                        <td><strong>Ya</strong></td>
+                        <td><strong>Ya</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endif
+
 <div class="row g-4">
     {{-- ===== Kolom kiri: Identitas & Kontak ===== --}}
     <div class="col-lg-8">
@@ -76,7 +136,7 @@
             <h2 class="h5 mb-3">Informasi</h2>
             <dl class="info-list mb-3">
                 <div><dt>Username</dt><dd>{{ $user->username ?? '-' }}</dd></div>
-                <div><dt>Role</dt><dd>{{ ucfirst($user->role) }}</dd></div>
+                <div><dt>Role</dt><dd>{{ $user->roleLabel() }}</dd></div>
                 <div><dt>Status</dt><dd>{{ ucfirst($user->status) }}</dd></div>
                 <div>
                     <dt>Login terakhir</dt>
@@ -84,7 +144,6 @@
                 </div>
             </dl>
 
-            {{-- Tombol logout (syarat soal) --}}
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn btn-accent w-100">Keluar</button>

@@ -3,15 +3,15 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Log;
 
-// role & status sengaja TIDAK masuk Fillable agar tidak bisa diisi dari form.
+// role & status sengaja TIDAK masuk Fillable agar tidak bisa diisi sembarangan dari form publik.
 #[Fillable(['name', 'username', 'email', 'password', 'phone', 'position', 'institution', 'bio'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -33,10 +33,28 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isOperator(): bool
+    {
+        return $this->role === 'operator';
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, ['admin', 'operator'], true);
+    }
+
+    public function roleLabel(): string
+    {
+        return match ($this->role) {
+            'admin'    => 'Admin',
+            'operator' => 'Operator',
+            default    => 'User',
+        };
+    }
+
     /**
      * Forgot password. Karena MAIL_MAILER=log (tidak ada SMTP), link reset
      * ditulis ke storage/logs/laravel.log supaya mudah disalin saat demo.
-     * Jika nanti memakai SMTP sungguhan, email dikirim seperti biasa.
      */
     public function sendPasswordResetNotification($token): void
     {
